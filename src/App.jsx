@@ -4,8 +4,9 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { DisciplineMarquee } from './components/DisciplineMarquee';
-import { BrandingSection } from './components/BrandingSection';
 import { SocialMediaSection } from './components/SocialMediaSection';
+import { BrandingSection } from './components/BrandingSection';
+import { CarouselsSection } from './components/CarouselsSection';
 import { Contact } from './components/Contact';
 import { AboutModal } from './components/AboutModal';
 import { BackgroundGraphics } from './components/BackgroundGraphics';
@@ -53,9 +54,11 @@ const Home = ({ isAboutRoute }) => (
     />
     <Hero />
     <DisciplineMarquee />
+    <SocialMediaSection />
+    <SectionSeparator />
     <BrandingSection />
     <SectionSeparator />
-    <SocialMediaSection />
+    <CarouselsSection />
   </motion.div>
 );
 

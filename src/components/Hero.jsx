@@ -234,7 +234,7 @@ export const Hero = () => {
           <button
             type="button"
             onClick={() =>
-              document.getElementById('branding-preview')?.scrollIntoView({ behavior: 'smooth' })
+              document.getElementById('social-media')?.scrollIntoView({ behavior: 'smooth' })
             }
             className="flex items-center gap-4 sm:gap-5 group cursor-pointer justify-center min-h-[48px]"
           >
@@ -252,8 +252,8 @@ export const Hero = () => {
 
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
             {[
-              { label: 'Branding', to: '/branding' },
               { label: 'Social Media', to: '/social-media' },
+              { label: 'Branding', to: '/branding' },
               { label: 'Carousels', to: '/carousels' },
             ].map((item) => (
               <Link
