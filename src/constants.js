@@ -1,108 +1,155 @@
-/**
- * Set DEMO_MODE to false once you have uploaded your images to the /public/assets/image folder.
- * This allows you to see the app working with placeholder images while you prepare your assets.
- */
-const DEMO_MODE = false; 
+export const CV_URL =
+  'https://docs.google.com/document/d/1_QbAwpLr-eMue1oE0xLalB3VjiaD9zt9/edit?usp=sharing&ouid=110684900547059973390&rtpof=true&sd=true';
+
+export const ABOUT_IMAGE = '/assets/image/Fj.webp';
+
+export const CONTACT_EMAIL = 'thefavourjacobs@gmail.com';
 
 /**
- * Helper to generate image paths based on the requested structure:
- * /assets/image/[company-slug]/[type]/[filename]
+ * Helper to reference compressed WebP assets and their responsive 640w/540w thumbnail variants.
  */
-const getAssetPath = (companySlug, type, fileName, fallbackSeed) => {
-  if (DEMO_MODE) {
-    // Fallback to picsum for demo purposes
-    if (type === 'thumbnail') return `https://picsum.photos/seed/${fallbackSeed}/800/1000`;
-    return `https://picsum.photos/seed/${fallbackSeed}-${fileName}/800/800`;
-  }
-  return `/assets/image/${companySlug}/${type}/${fileName}`;
+const makeAsset = (folder, type, baseName) => {
+  const encodedBase = encodeURIComponent(baseName);
+  return {
+    src: `/assets/image/${folder}/${type}/${encodedBase}.webp`,
+    thumbSrc: `/assets/image/${folder}/${type}/${encodedBase}-sm.webp`,
+  };
 };
+
+const makeNumberedAssets = (folder, type, count) =>
+  Array.from({ length: count }, (_, i) => makeAsset(folder, type, String(i + 1)));
 
 export const PROJECTS = [
   {
-    id: "agrogrid-branding",
-    title: "Agrogrid Tech",
-    company: "Agrogrid",
-    slug: "agrogrid",
-    description: "Agricultural technology solutions and digital branding.",
-    thumbnail: getAssetPath("agrogrid", "thumbnail", "main.jpg", "agro-t"),
-    gallery: Array.from({ length: 8 }).map((_, i) => getAssetPath("agrogrid", "carousel", `${i + 1}.jpg`, "agro-t")),
+    id: 'agrogrid-branding',
+    title: 'Agrogrid Tech',
+    company: 'Agrogrid',
+    slug: 'agrogrid',
+    year: '2025',
     category: 'social',
+    featured: true,
+    description: 'Agricultural technology solutions and digital branding.',
+    thumbnail: makeAsset('agrogrid', 'thumbnail', '1'),
+    flyers: makeNumberedAssets('agrogrid', 'thumbnail', 8),
+    carousel: makeNumberedAssets('agrogrid', 'carousel', 10),
+    carouselSets: [
+      {
+        title: 'Agrogrid Campaign Slides',
+        slides: makeNumberedAssets('agrogrid', 'carousel', 10),
+      },
+      {
+        title: 'How to Split Series',
+        slides: Array.from({ length: 8 }, (_, i) =>
+          makeAsset('agrogrid', 'carousel', `How-to-split_0${i + 1}`)
+        ),
+      },
+    ],
   },
   {
-    id: "mk-realty-listings",
-    title: "MK Realty",
-    company: "MK-realty",
-    slug: "mk-realty",
-    description: "Premium property listings and real estate marketing.",
-    thumbnail: getAssetPath("mk-realty", "thumbnail", "main.jpg", "mk-r"),
-    gallery: Array.from({ length: 10 }).map((_, i) => getAssetPath("mk-realty", "carousel", `${i + 1}.jpg`, "mk-r")),
+    id: 'car-dealer-social',
+    title: 'Car Dealer',
+    company: 'Car-dealer',
+    slug: 'car-dealer',
+    year: '2025',
     category: 'social',
+    featured: true,
+    description: 'Automotive dealership promotions and social media content.',
+    thumbnail: makeAsset('car-dealer', 'thumbnail', '1'),
+    flyers: makeNumberedAssets('car-dealer', 'thumbnail', 2),
   },
   {
-    id: "car-dealer-social",
-    title: "Car Dealer",
-    company: "Car-dealer",
-    slug: "car-dealer",
-    description: "Automotive dealership promotions and social media content.",
-    thumbnail: getAssetPath("car-dealer", "thumbnail", "main.jpg", "car-d"),
-    gallery: Array.from({ length: 8 }).map((_, i) => getAssetPath("car-dealer", "carousel", `${i + 1}.jpg`, "car-d")),
+    id: 'itsa-social',
+    title: 'ITSA Association',
+    company: 'ITSA',
+    slug: 'itsa',
+    year: '2025',
     category: 'social',
+    featured: true,
+    description: 'Information Technology Student Association community engagement.',
+    thumbnail: makeAsset('itsa', 'thumbnail', '1'),
+    flyers: makeNumberedAssets('itsa', 'thumbnail', 4),
   },
   {
-    id: "solar-tech-identity",
-    title: "Solar Tech",
-    company: "Solar Tech",
-    slug: "solar-tech",
-    description: "Sustainable energy technology branding and visual identity.",
-    thumbnail: getAssetPath("solar-tech", "thumbnail", "main.jpg", "solar-t"),
-    gallery: Array.from({ length: 10 }).map((_, i) => getAssetPath("solar-tech", "carousel", `${i + 1}.jpg`, "solar-t")),
+    id: 'mk-realty-listings',
+    title: 'MK Realty',
+    company: 'MK-realty',
+    slug: 'mk-realty',
+    year: '2025',
     category: 'social',
+    featured: false,
+    description: 'Premium property listings and real estate marketing.',
+    thumbnail: makeAsset('mk-realty', 'thumbnail', '1'),
+    flyers: makeNumberedAssets('mk-realty', 'thumbnail', 2),
   },
   {
-    id: "itsa-social",
-    title: "ITSA Association",
-    company: "ITSA",
-    slug: "itsa",
-    description: "Information Technology Student Association community engagement.",
-    thumbnail: getAssetPath("itsa", "thumbnail", "main.jpg", "itsa-s"),
-    gallery: Array.from({ length: 8 }).map((_, i) => getAssetPath("itsa", "carousel", `${i + 1}.jpg`, "itsa-s")),
+    id: 'sales-flyers',
+    title: 'Brand Sales',
+    company: 'Sales',
+    slug: 'sales',
+    year: '2025',
     category: 'social',
+    featured: true,
+    description: 'Diverse sales flyers and promotional materials for various brands.',
+    thumbnail: makeAsset('sales', 'thumbnail', '1'),
+    flyers: makeNumberedAssets('sales', 'thumbnail', 8),
   },
   {
-    id: "sales-flyers",
-    title: "Brand Sales",
-    company: "Sales",
-    slug: "sales",
-    description: "Diverse sales flyers and promotional materials for various brands.",
-    thumbnail: getAssetPath("sales", "thumbnail", "main.jpg", "sales-f"),
-    gallery: Array.from({ length: 12 }).map((_, i) => getAssetPath("sales", "carousel", `${i + 1}.jpg`, "sales-f")),
+    id: 'school-educational',
+    title: 'School Designs',
+    company: 'School',
+    slug: 'school',
+    year: '2025',
     category: 'social',
+    featured: true,
+    description: 'Educational flyers and school-related branding materials.',
+    thumbnail: makeAsset('school', 'thumbnail', '1'),
+    flyers: makeNumberedAssets('school', 'thumbnail', 8),
   },
   {
-    id: "school-educational",
-    title: "School Designs",
-    company: "School",
-    slug: "school",
-    description: "Educational flyers and school-related branding materials.",
-    thumbnail: getAssetPath("school", "thumbnail", "main.jpg", "school-e"),
-    gallery: Array.from({ length: 10 }).map((_, i) => getAssetPath("school", "carousel", `${i + 1}.jpg`, "school-e")),
+    id: 'church-designs',
+    title: 'Church Outreach',
+    company: 'Church',
+    slug: 'church',
+    year: '2025',
     category: 'social',
+    featured: true,
+    description: 'Visual designs and promotional materials for church-related tasks.',
+    thumbnail: makeAsset('church', 'thumbnail', '1'),
+    flyers: [
+      ...makeNumberedAssets('church', 'thumbnail', 8),
+      makeAsset('church', 'thumbnail', 'Eventbrite_banner'),
+      makeAsset('church', 'thumbnail', 'July'),
+      makeAsset('church', 'thumbnail', 'KW3y'),
+      makeAsset('church', 'thumbnail', 'OLD_SCHOOL'),
+      makeAsset('church', 'thumbnail', 'Praise&Prophecies'),
+      makeAsset('church', 'thumbnail', 'AUDIO_THINGS_YOU_OWE_YOUR_FAMILY'),
+    ],
+    carousel: makeNumberedAssets('church', 'carousel', 10),
+    carouselSets: [
+      {
+        title: 'Outreach Carousel Series',
+        slides: makeNumberedAssets('church', 'carousel', 10),
+      },
+    ],
   },
   {
-    id: "church-designs",
-    title: "Church Outreach",
-    company: "Church",
-    slug: "church",
-    description: "Visual designs and promotional materials for church-related tasks.",
-    thumbnail: getAssetPath("church", "thumbnail", "main.jpg", "church-d"),
-    gallery: Array.from({ length: 10 }).map((_, i) => getAssetPath("church", "carousel", `${i + 1}.jpg`, "church-d")),
-    category: 'social',
+    id: 'nexus-labs-identity',
+    title: 'Nexus Labs',
+    company: 'Nexus Labs',
+    slug: 'nexus-labs',
+    year: '2025',
+    category: 'branding',
+    featured: false,
+    description: 'Modern brand identity exploration featuring clean dark-mode visual systems.',
+    thumbnail: makeAsset('nexus-labs', 'thumbnail', '1'),
+    flyers: [makeAsset('nexus-labs', 'thumbnail', '1')],
   },
 ];
 
-export const MARQUEE_IMAGES = Array.from({ length: 24 }).map((_, i) => ({
-  id: i,
-  url: DEMO_MODE 
-    ? `https://picsum.photos/seed/marquee-${i}/600/600`
-    : `/assets/image/marquee/${i + 1}.jpg`,
-}));
+export const getProjectById = (id) => PROJECTS.find((p) => p.id === id);
+export const getSocialProjects = () => PROJECTS.filter((p) => p.category === 'social');
+export const getFeaturedSocialProjects = () =>
+  PROJECTS.filter((p) => p.category === 'social' && p.featured);
+export const getBrandingProjects = () => PROJECTS.filter((p) => p.category === 'branding');
+export const getCarouselProjects = () =>
+  PROJECTS.filter((p) => (p.carousel && p.carousel.length > 0) || (p.carouselSets && p.carouselSets.length > 0));

@@ -1,277 +1,273 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import { SectionSeparator } from '../components/SectionSeparator';
+import { OptimizedImage } from '../components/OptimizedImage';
+import { Lightbox } from '../components/Lightbox';
+import {
+  getSocialProjects,
+  getBrandingProjects,
+  getCarouselProjects,
+} from '@/src/constants';
+import { cn } from '@/src/lib/utils';
 
-const PROJECTS = [
-  {
-    id: "agrogrid-branding",
-    title: "Agrogrid Tech",
-    company: "Agrogrid",
-    slug: "agrogrid",
-    description: "Agricultural technology solutions and digital branding.",
-    flyers: [
-      "/assets/image/agrogrid/thumbnail/1.jpg",
-      "/assets/image/agrogrid/thumbnail/2.jpg",
-      "/assets/image/agrogrid/thumbnail/3.jpg",
-      "/assets/image/agrogrid/thumbnail/4.jpg",
-      "/assets/image/agrogrid/thumbnail/5.jpg",
-      "/assets/image/agrogrid/thumbnail/6.jpg",
-    ],
-    carousel: [
-      "/assets/image/agrogrid/carousel/1.jpg",
-      "/assets/image/agrogrid/carousel/2.jpg",
-      "/assets/image/agrogrid/carousel/3.jpg",
-      "/assets/image/agrogrid/carousel/4.jpg",
-      "/assets/image/agrogrid/carousel/5.jpg",
-      "/assets/image/agrogrid/carousel/6.jpg",
-      "/assets/image/agrogrid/carousel/7.jpg",
-      "/assets/image/agrogrid/carousel/8.jpg",
-      "/assets/image/agrogrid/carousel/9.jpg",
-      "/assets/image/agrogrid/carousel/10.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "itsa-social",
-    title: "ITSA Association",
-    company: "ITSA",
-    slug: "itsa",
-    description: "Information Technology Student Association community engagement.",
-    flyers: [
-      "/assets/image/itsa/thumbnail/1.jpg",
-      "/assets/image/itsa/thumbnail/2.jpg",
-      "/assets/image/itsa/thumbnail/3.jpg",
-      "/assets/image/itsa/thumbnail/4.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "mk-realty-listings",
-    title: "MK Realty",
-    company: "MK-realty",
-    slug: "mk-realty",
-    description: "Premium property listings and real estate marketing.",
-    flyers: [
-      "/assets/image/mk-realty/thumbnail/1.jpg",
-      "/assets/image/mk-realty/thumbnail/2.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "car-dealer-social",
-    title: "Car Dealer",
-    company: "Car-dealer",
-    slug: "car-dealer",
-    description: "Automotive dealership promotions and social media content.",
-    flyers: [
-      "/assets/image/car-dealer/thumbnail/1.jpg",
-      "/assets/image/car-dealer/thumbnail/2.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "solar-tech-identity",
-    title: "Solar Tech",
-    company: "Solar Tech",
-    slug: "solar-tech",
-    description: "Sustainable energy technology branding and visual identity.",
-    flyers: [
-      "https://picsum.photos/seed/solar-1/800/800",
-      "https://picsum.photos/seed/solar-2/800/800",
-      "https://picsum.photos/seed/solar-3/800/800",
-    ],
-    category: 'branding',
-  },
-  {
-    id: "sales-flyers",
-    title: "Brand Sales",
-    company: "Sales",
-    slug: "sales",
-    description: "Diverse sales flyers and promotional materials for various brands.",
-    flyers: [
-      "/assets/image/sales/thumbnail/1.jpg",
-      "/assets/image/sales/thumbnail/2.jpg",
-      "/assets/image/sales/thumbnail/3.jpg",
-      "/assets/image/sales/thumbnail/4.jpg",
-      "/assets/image/sales/thumbnail/5.jpg",
-      "/assets/image/sales/thumbnail/6.jpg",
-      "/assets/image/sales/thumbnail/7.jpg",
-      "/assets/image/sales/thumbnail/8.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "school-educational",
-    title: "School Designs",
-    company: "School",
-    slug: "school",
-    description: "Educational flyers and school-related branding materials.",
-    flyers: [
-      "/assets/image/school/thumbnail/1.jpg",
-      "/assets/image/school/thumbnail/2.jpg",
-      "/assets/image/school/thumbnail/3.jpg",
-      "/assets/image/school/thumbnail/4.jpg",
-      "/assets/image/school/thumbnail/5.jpg",
-      "/assets/image/school/thumbnail/6.jpg",
-      "/assets/image/school/thumbnail/7.jpg",
-      "/assets/image/school/thumbnail/8.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "church-designs",
-    title: "Church Outreach",
-    company: "Church",
-    slug: "church",
-    description: "Visual designs and promotional materials for church-related tasks.",
-    flyers: [
-      "/assets/image/church/thumbnail/1.jpg",
-      "/assets/image/church/thumbnail/2.jpg",
-      "/assets/image/church/thumbnail/3.jpg",
-      "/assets/image/church/thumbnail/4.jpg",
-      "/assets/image/church/thumbnail/5.jpg",
-      "/assets/image/church/thumbnail/6.jpg",
-      "/assets/image/church/thumbnail/7.jpg",
-      "/assets/image/church/thumbnail/8.jpg",
-    ],
-    carousel: [
-      "/assets/image/church/carousel/1.png",
-      "/assets/image/church/carousel/2.png",
-      "/assets/image/church/carousel/3.png",
-      "/assets/image/church/carousel/4.png",
-      "/assets/image/church/carousel/5.png",
-      "/assets/image/church/carousel/6.jpg",
-      "/assets/image/church/carousel/7.jpg",
-      "/assets/image/church/carousel/8.jpg",
-      "/assets/image/church/carousel/9.jpg",
-      "/assets/image/church/carousel/10.jpg",
-    ],
-    category: 'social',
-  },
-];
+const ProjectGrid = ({ projects, title, subtitle, description, mode = 'all' }) => {
+  const location = useLocation();
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [lightboxState, setLightboxState] = useState({
+    items: [],
+    index: null,
+    title: '',
+  });
 
-const ProjectGrid = ({ category, title, subtitle }) => {
-  const filteredProjects = PROJECTS.filter(p => p.category === category);
-
+  // Reset filter when switching category pages
   useEffect(() => {
-    const hash = window.location.hash;
-    if (hash) {
-      const element = document.getElementById(hash.substring(1));
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
+    setActiveFilter('all');
+  }, [location.pathname]);
+
+  // Smoothly scroll to a targeted project hash on initial direct load OR in-page hash navigation
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      // Ensure the project isn't filtered out when navigating via hash
+      if (projects.some((p) => p.id === targetId)) {
+        setActiveFilter('all');
       }
-    } else {
-      window.scrollTo(0, 0);
+      const timer = setTimeout(() => {
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+      return () => clearTimeout(timer);
     }
-  }, []);
+    window.scrollTo(0, 0);
+  }, [location.pathname, location.hash, projects]);
+
+  const visibleProjects =
+    activeFilter === 'all' ? projects : projects.filter((p) => p.id === activeFilter);
+
+  const openLightbox = (assets, index, projectTitle) => {
+    setLightboxState({
+      items: assets.map((img, idx) => ({
+        src: img.src,
+        alt: `${projectTitle} — ${idx + 1}`,
+      })),
+      index,
+      title: projectTitle,
+    });
+  };
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen bg-transparent pt-32 pb-24 px-6"
+      className="min-h-screen bg-transparent pt-24 sm:pt-28 md:pt-32 pb-16 md:pb-24 px-4 sm:px-6"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+        {/* Page Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-14 gap-6 md:gap-8">
           <div>
-            <span className="text-sm font-mono text-white/40 uppercase tracking-widest mb-4 block">{subtitle}</span>
-            <h1 className="text-5xl md:text-8xl font-display font-bold tracking-tighter leading-[0.85]">
+            <span className="text-xs sm:text-sm font-mono text-white/40 uppercase tracking-widest mb-3 block">
+              {subtitle}
+            </span>
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-display font-bold tracking-tighter leading-[0.88]">
               {title.split(' ')[0]} <br />
-              <span className="text-white/10">{title.split(' ').slice(1).join(' ')}</span>
+              <span className="text-white/15">{title.split(' ').slice(1).join(' ')}</span>
             </h1>
           </div>
-          <p className="max-w-md text-white/40 text-lg leading-relaxed">
-            A curated selection of {title.toLowerCase()} projects, focusing on high-impact visuals and strategic brand positioning.
+          <p className="max-w-md text-white/50 text-sm sm:text-base md:text-lg leading-relaxed">
+            {description}
           </p>
         </div>
 
-        <div className="space-y-32">
-          {filteredProjects.map((project, index) => (
+        {/* Project Filter Chips (when > 1 project) */}
+        {projects.length > 1 && (
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8 md:mb-12 border-b border-white/10">
+            <button
+              type="button"
+              onClick={() => setActiveFilter('all')}
+              className={cn(
+                'px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider whitespace-nowrap transition-colors shrink-0 min-h-[38px]',
+                activeFilter === 'all'
+                  ? 'bg-white text-obsidian font-bold'
+                  : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10'
+              )}
+            >
+              All ({projects.length})
+            </button>
+            {projects.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setActiveFilter(p.id)}
+                className={cn(
+                  'px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider whitespace-nowrap transition-colors shrink-0 min-h-[38px]',
+                  activeFilter === p.id
+                    ? 'bg-white text-obsidian font-bold'
+                    : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10'
+                )}
+              >
+                {p.title}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Projects List */}
+        <div className="space-y-16 md:space-y-24">
+          {visibleProjects.map((project, index) => (
             <React.Fragment key={project.id}>
               {index > 0 && <SectionSeparator className="opacity-30" />}
-              <motion.div 
-                id={project.id} 
-                initial={{ opacity: 0, y: 30 }}
+              <motion.section
+                id={project.id}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className="pt-16 scroll-mt-32"
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.4, ease: 'easeOut' }}
+                className="pt-4 md:pt-8 scroll-mt-24"
               >
-                <div className="mb-12">
-                  <h2 className="text-4xl font-display font-bold mb-2">{project.title}</h2>
-                  <p className="text-white/40 font-mono uppercase tracking-widest mb-6">{project.company}</p>
-                  <p className="max-w-2xl text-white/60 leading-relaxed">{project.description}</p>
-                </div>
-                
-                {/* Flyers Grid */}
-                <div className="mb-16">
-                  <h3 className="text-sm font-mono text-white/30 uppercase tracking-[0.3em] mb-8">Social Media Flyers</h3>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
-                    {project.flyers.map((img, i) => (
-                      <motion.div 
-                        key={i} 
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: i * 0.05 }}
-                        className=" overflow-hidden bg-ink shadow-2xl"
-                      >
-                        <img
-                          src={img}
-                          alt={`${project.title} flyer ${i}`}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover"
-                        />
-                      </motion.div>
-                    ))}
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 md:mb-10">
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-1.5">
+                      {project.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-white/40 font-mono uppercase tracking-widest mb-3">
+                      {project.company}
+                    </p>
+                    <p className="max-w-2xl text-sm sm:text-base text-white/60 leading-relaxed">
+                      {project.description}
+                    </p>
                   </div>
+
+                  <Link
+                    to={`/project/${project.id}`}
+                    className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/50 hover:text-white border border-white/10 hover:border-white/30 px-4 py-2 rounded-full transition-colors shrink-0"
+                  >
+                    <span>Project Link</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
                 </div>
 
-                {/* Carousel Section (only if images exist) */}
-                {project.carousel && project.carousel.length > 0 && (
-                  <div>
-                    <h3 className="text-sm font-mono text-white/30 uppercase tracking-[0.3em] mb-8">Carousel Slides</h3>
-                    <div className="grid grid-cols-3 md:grid-cols-5 gap-2">
-                      {project.carousel.map((img, i) => (
-                        <motion.div 
-                          key={i} 
-                          initial={{ opacity: 0, scale: 0.95 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.4, delay: i * 0.05 }}
-                          className=" overflow-hidden bg-ink shadow-2xl"
+                {/* Flyers Grid (shown on Social Media & Branding pages) */}
+                {mode !== 'carousels' && project.flyers && project.flyers.length > 0 && (
+                  <div className="mb-12">
+                    <h3 className="text-xs sm:text-sm font-mono text-white/35 uppercase tracking-[0.25em] mb-4 sm:mb-6">
+                      {mode === 'branding' ? 'Brand Identity Visuals' : 'Social Media Flyers'}
+                    </h3>
+                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 md:gap-8">
+                      {project.flyers.map((img, i) => (
+                        <div
+                          key={img.src}
+                          className="group relative overflow-hidden bg-ink shadow-xl rounded-md sm:rounded-none aspect-[4/5]"
                         >
-                          <img
-                            src={img}
-                            alt={`${project.title} carousel ${i}`}
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover"
+                          <OptimizedImage
+                            src={img.src}
+                            thumbSrc={img.thumbSrc}
+                            alt={`${project.title} flyer ${i + 1}`}
+                            priority={index === 0 && i < 2}
+                            sizes="(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 400px"
+                            wrapperClassName="w-full h-full"
+                            className="group-hover:scale-[1.03] transition-transform duration-500"
+                            onClick={() => openLightbox(project.flyers, i, project.title)}
                           />
-                        </motion.div>
+                          <span className="pointer-events-none absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-obsidian/65 text-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Maximize2 size={13} />
+                          </span>
+                        </div>
                       ))}
                     </div>
                   </div>
                 )}
-              </motion.div>
+
+                {/* Carousel Sets (shown on Carousels page & when project has carousels on Social Media) */}
+                {project.carouselSets && project.carouselSets.length > 0 && (
+                  <div className="space-y-10">
+                    {project.carouselSets.map((set) => (
+                      <div key={set.title}>
+                        <div className="flex items-center justify-between gap-4 mb-4">
+                          <h3 className="text-xs sm:text-sm font-mono text-white/35 uppercase tracking-[0.25em]">
+                            {set.title} ({set.slides.length} slides)
+                          </h3>
+                          <span className="text-[11px] font-mono text-white/30 sm:hidden">
+                            Swipe &rarr;
+                          </span>
+                        </div>
+
+                        {/* Horizontal swipeable strip on mobile, responsive grid on tablet/desktop */}
+                        <div className="flex sm:grid sm:grid-cols-3 md:grid-cols-5 gap-2.5 md:gap-3 overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-2 sm:pb-0">
+                          {set.slides.map((img, i) => (
+                            <div
+                              key={img.src}
+                              className="group relative w-[62vw] max-w-[240px] sm:w-auto sm:max-w-none flex-none snap-start overflow-hidden bg-ink shadow-xl rounded-md sm:rounded-none aspect-square"
+                            >
+                              <OptimizedImage
+                                src={img.src}
+                                thumbSrc={img.thumbSrc}
+                                alt={`${project.title} ${set.title} slide ${i + 1}`}
+                                priority={index === 0 && mode === 'carousels' && i < 3}
+                                sizes="(max-width: 640px) 62vw, (max-width: 1024px) 30vw, 240px"
+                                wrapperClassName="w-full h-full"
+                                className="group-hover:scale-[1.04] transition-transform duration-500"
+                                onClick={() =>
+                                  openLightbox(set.slides, i, `${project.title} — ${set.title}`)
+                                }
+                              />
+                              <span className="pointer-events-none absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-obsidian/70 text-[10px] font-mono text-white/80">
+                                {String(i + 1).padStart(2, '0')}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </motion.section>
             </React.Fragment>
           ))}
         </div>
       </div>
+
+      <Lightbox
+        items={lightboxState.items}
+        currentIndex={lightboxState.index}
+        onClose={() => setLightboxState((prev) => ({ ...prev, index: null }))}
+        onNavigate={(nextIdx) => setLightboxState((prev) => ({ ...prev, index: nextIdx }))}
+        title={lightboxState.title}
+      />
     </motion.div>
   );
 };
 
 export const SocialMedia = () => (
-  <ProjectGrid category="social" title="SOCIAL MEDIA" subtitle="Content Strategy" />
+  <ProjectGrid
+    projects={getSocialProjects()}
+    title="SOCIAL MEDIA"
+    subtitle="Content Strategy"
+    description="A curated selection of social media campaigns and promotional flyers built for visual clarity and brand engagement."
+    mode="all"
+  />
 );
 
 export const Branding = () => (
-  <ProjectGrid category="branding" title="BRAND IDENTITY" subtitle="Visual Systems" />
+  <ProjectGrid
+    projects={getBrandingProjects()}
+    title="BRAND IDENTITY"
+    subtitle="Visual Systems"
+    description="Clean visual identity systems, dark-mode aesthetics, and brand explorations designed for lasting recognition."
+    mode="branding"
+  />
 );
 
 export const CarouselsPage = () => (
-  <ProjectGrid category="social" title="CAROUSELS" subtitle="Multi-slide Content" />
+  <ProjectGrid
+    projects={getCarouselProjects()}
+    title="CAROUSELS COLLECTION"
+    subtitle="Multi-slide Content"
+    description="Sequential multi-slide storytelling designed for seamless swiping and educational social media engagement."
+    mode="carousels"
+  />
 );

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -9,50 +9,120 @@ import { AboutModal } from './components/AboutModal';
 import { BackgroundGraphics } from './components/BackgroundGraphics';
 import { LoadingScreen } from './components/LoadingScreen';
 import { SectionSeparator } from './components/SectionSeparator';
-import { SocialMedia, Branding, CarouselsPage } from './pages/Categories';
 import { User } from 'lucide-react';
 
+const SocialMedia = lazy(() =>
+  import('./pages/Categories').then((m) => ({ default: m.SocialMedia }))
+);
+const Branding = lazy(() =>
+  import('./pages/Categories').then((m) => ({ default: m.Branding }))
+);
+const CarouselsPage = lazy(() =>
+  import('./pages/Categories').then((m) => ({ default: m.CarouselsPage }))
+);
+const ProjectDetail = lazy(() =>
+  import('./components/ProjectDetail').then((m) => ({ default: m.ProjectDetail }))
+);
+
 const Home = () => (
-  <motion.div
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
-    exit={{ opacity: 0 }}
-  >
+  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
     <Hero />
     <SectionSeparator />
     <SocialMediaSection />
   </motion.div>
 );
 
+const RouteFallback = () => (
+  <div className="min-h-[60vh] flex items-center justify-center pt-28">
+    <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+  </div>
+);
+
+const NotFound = () => (
+  <div className="min-h-[70vh] flex items-center justify-center px-6 pt-28">
+    <div className="text-center max-w-md space-y-5">
+      <p className="text-xs font-mono uppercase tracking-[0.35em] text-white/40">404</p>
+      <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tighter">
+        Page Not Found
+      </h1>
+      <p className="text-sm sm:text-base text-white/50">
+        That link does not match a page in the portfolio. Jump straight to one of the sections below:
+      </p>
+      <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <Link
+          to="/"
+          className="px-5 py-2.5 rounded-full bg-white text-obsidian text-xs font-bold uppercase tracking-widest"
+        >
+          Home
+        </Link>
+        <Link
+          to="/social-media"
+          className="px-5 py-2.5 rounded-full border border-white/15 text-xs font-bold uppercase tracking-widest hover:bg-white/10"
+        >
+          Social Media
+        </Link>
+        <Link
+          to="/carousels"
+          className="px-5 py-2.5 rounded-full border border-white/15 text-xs font-bold uppercase tracking-widest hover:bg-white/10"
+        >
+          Carousels
+        </Link>
+        <Link
+          to="/branding"
+          className="px-5 py-2.5 rounded-full border border-white/15 text-xs font-bold uppercase tracking-widest hover:bg-white/10"
+        >
+          Branding
+        </Link>
+      </div>
+    </div>
+  </div>
+);
+
 const AppContent = () => {
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const location = useLocation();
 
+  // Support /about as a direct shareable link
+  useEffect(() => {
+    if (location.pathname === '/about') {
+      setIsAboutOpen(true);
+    }
+  }, [location.pathname]);
+
   return (
-    <div className="relative">
+    <div className="relative min-h-screen flex flex-col">
       <LoadingScreen />
       <BackgroundGraphics />
-      <Header />
-      
-      <AnimatePresence mode="wait">
-        <Routes location={location}>
-          <Route path="/" element={<Home />} />
-          <Route path="/social-media" element={<SocialMedia />} />
-          <Route path="/branding" element={<Branding />} />
-          <Route path="/carousels" element={<CarouselsPage />} />
-        </Routes>
-      </AnimatePresence>
+      <Header onOpenAbout={() => setIsAboutOpen(true)} />
 
-      <SectionSeparator className="mt-20" />
+      <main className="flex-1">
+        <Suspense fallback={<RouteFallback />}>
+          <AnimatePresence mode="wait">
+            <Routes location={location} key={location.pathname}>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<Home />} />
+              <Route path="/social-media" element={<SocialMedia />} />
+              <Route path="/branding" element={<Branding />} />
+              <Route path="/carousels" element={<CarouselsPage />} />
+              <Route path="/project/:id" element={<ProjectDetail />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </AnimatePresence>
+        </Suspense>
+      </main>
+
+      <SectionSeparator className="mt-12 md:mt-20" />
       <Contact />
 
-      {/* Persistent Floating About Button */}
+      {/* Desktop/Tablet Floating About Tab (mobile has About Me in Header menu so it never obscures cards) */}
       <button
+        type="button"
         onClick={() => setIsAboutOpen(true)}
-        className="fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-white text-obsidian py-4 px-2 md:py-6 md:px-3 rounded-l-xl md:rounded-l-2xl flex flex-col items-center gap-3 md:gap-4 hover:pr-6 transition-all duration-300 group"
+        aria-label="Open About Me"
+        className="hidden md:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-white text-obsidian py-5 px-3 rounded-l-2xl flex-col items-center gap-3 hover:pr-5 transition-all duration-300 shadow-lg cursor-pointer"
       >
-        <User size={16} className="md:w-5 md:h-5" />
-        <span className="[writing-mode:vertical-rl] font-bold uppercase tracking-widest text-[8px] md:text-xs">
+        <User size={18} />
+        <span className="[writing-mode:vertical-rl] font-bold uppercase tracking-widest text-xs">
           About Me
         </span>
       </button>

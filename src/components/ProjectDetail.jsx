@@ -1,220 +1,148 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, Layers } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
-
-const PROJECTS = [
-  {
-    id: "agrogrid-branding",
-    title: "Agrogrid Tech",
-    company: "Agrogrid",
-    slug: "agrogrid",
-    description: "Agricultural technology solutions and digital branding.",
-    thumbnail: "assets/image/agrogrid/thumbnail/1.jpg",
-    gallery: [
-      "assets/image/agrogrid/thumbnail/1.jpg",
-      "assets/image/agrogrid/thumbnail/2.jpg",
-      "assets/image/agrogrid/thumbnail/3.jpg",
-      "assets/image/agrogrid/thumbnail/4.jpg",
-      "assets/image/agrogrid/thumbnail/5.jpg",
-      "assets/image/agrogrid/thumbnail/6.jpg",
-      "assets/image/agrogrid/thumbnail/7.jpg",
-      "assets/image/agrogrid/thumbnail/8.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "mk-realty-listings",
-    title: "MK Realty",
-    company: "MK-realty",
-    slug: "mk-realty",
-    description: "Premium property listings and real estate marketing.",
-    thumbnail: "assets/image/mk-realty/thumbnail/1.jpg",
-    gallery: [
-      "assets/image/mk-realty/thumbnail/2.jpg",
-      "assets/image/mk-realty/thumbnail/3.jpg",
-      "assets/image/mk-realty/thumbnail/4.jpg",
-      "assets/image/mk-realty/thumbnail/5.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "car-dealer-social",
-    title: "Car Dealer",
-    company: "Car-dealer",
-    slug: "car-dealer",
-    description: "Automotive dealership promotions and social media content.",
-    thumbnail: "assets/image/car-dealer/thumbnail/1.jpg",
-    gallery: [
-      "assets/image/car-dealer/thumbnail/2.jpg",
-      "assets/image/car-dealer/thumbnail/3.jpg",
-      "assets/image/car-dealer/thumbnail/4.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "solar-tech-identity",
-    title: "Solar Tech",
-    company: "Solar Tech",
-    slug: "solar-tech",
-    description: "Sustainable energy technology branding and visual identity.",
-    thumbnail: "assets/image/solar-tech/thumbnail/1.jpg",
-    gallery: [
-      "assets/image/solar-tech/thumbnail/2.jpg",
-      "assets/image/solar-tech/thumbnail/3.jpg",
-      "assets/image/solar-tech/thumbnail/4.jpg",
-      "assets/image/solar-tech/thumbnail/5.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "itsa-social",
-    title: "ITSA Association",
-    company: "ITSA",
-    slug: "itsa",
-    description: "Information Technology Student Association community engagement.",
-    thumbnail: "assets/image/itsa/thumbnail/1.jpg",
-    gallery: [
-      "assets/image/itsa/thumbnail/2.jpg",
-      "assets/image/itsa/thumbnail/3.jpg",
-      "assets/image/itsa/thumbnail/4.jpg",
-      "assets/image/itsa/thumbnail/5.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "sales-flyers",
-    title: "Brand Sales",
-    company: "Sales",
-    slug: "sales",
-    description: "Diverse sales flyers and promotional materials for various brands.",
-    thumbnail: "assets/image/sales/thumbnail/1.jpg",
-    gallery: [
-      "assets/image/sales/thumbnail/2.jpg",
-      "assets/image/sales/thumbnail/3.jpg",
-      "assets/image/sales/thumbnail/4.jpg",
-      "assets/image/sales/thumbnail/5.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "school-educational",
-    title: "School Designs",
-    company: "School",
-    slug: "school",
-    description: "Educational flyers and school-related branding materials.",
-    thumbnail: "assets/image/school/thumbnail/1.jpg",
-    gallery: [
-      "assets/image/school/thumbnail/2.jpg",
-      "assets/image/school/thumbnail/3.jpg",
-      "assets/image/school/thumbnail/4.jpg",
-      "assets/image/school/thumbnail/5.jpg",
-    ],
-    category: 'social',
-  },
-  {
-    id: "church-designs",
-    title: "Church Outreach",
-    company: "Church",
-    slug: "church",
-    description: "Visual designs and promotional materials for church-related tasks.",
-    thumbnail: "assets/image/church/thumbnail/1.jpg",
-    gallery: [
-      "assets/image/church/thumbnail/2.jpg",
-      "assets/image/church/thumbnail/3.jpg",
-      "assets/image/church/thumbnail/4.jpg",
-      "assets/image/church/thumbnail/5.jpg",
-    ],
-    category: 'social',
-  },
-];
+import { getProjectById } from '@/src/constants';
+import { OptimizedImage } from './OptimizedImage';
+import { Lightbox } from './Lightbox';
 
 export const ProjectDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const project = PROJECTS.find((p) => p.id === id);
+  const project = getProjectById(id);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setLightboxIndex(null);
   }, [id]);
 
   if (!project) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-4xl font-display font-bold mb-4">Project Not Found</h1>
-          <Link to="/" className="text-white/40 hover:text-white transition-colors">Back to Home</Link>
+      <div className="min-h-[70vh] flex items-center justify-center px-6 pt-28">
+        <div className="text-center space-y-4">
+          <h1 className="text-3xl sm:text-4xl font-display font-bold">Project Not Found</h1>
+          <p className="text-white/50 text-sm">
+            The project link you opened does not exist or may have moved.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <Link
+              to="/"
+              className="px-5 py-2.5 rounded-full bg-white text-obsidian text-xs font-bold uppercase tracking-widest"
+            >
+              Back to Home
+            </Link>
+            <Link
+              to="/social-media"
+              className="px-5 py-2.5 rounded-full border border-white/15 text-white text-xs font-bold uppercase tracking-widest hover:bg-white/10"
+            >
+              View Social Media
+            </Link>
+          </div>
         </div>
       </div>
     );
   }
+
+  const gallery = [
+    ...(project.flyers || []),
+    ...(project.carousel || []),
+  ];
+
+  const lightboxItems = gallery.map((item, i) => ({
+    src: item.src,
+    alt: `${project.title} design ${i + 1}`,
+  }));
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen bg-transparent pt-32 pb-24 px-6"
+      className="min-h-screen bg-transparent pt-24 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-6"
     >
       <div className="max-w-7xl mx-auto">
         <button
-          onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-12 group"
+          type="button"
+          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/social-media'))}
+          className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors mb-8 sm:mb-12 group min-h-[44px]"
         >
-          <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-          Back to Works
+          <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
+          <span className="text-sm font-mono uppercase tracking-wider">Back</span>
         </button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 mb-12 sm:mb-20">
           <div>
-            <h1 className="text-6xl md:text-8xl font-display font-bold tracking-tighter mb-8">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-bold tracking-tighter mb-6">
               {project.title}
             </h1>
-            <div className="flex flex-wrap gap-4 mb-8">
-              <span className="px-4 py-1 rounded-full border border-white/10 text-xs font-mono uppercase tracking-widest">Graphic Design</span>
-              <span className="px-4 py-1 rounded-full border border-white/10 text-xs font-mono uppercase tracking-widest">Branding</span>
-              <span className="px-4 py-1 rounded-full border border-white/10 text-xs font-mono uppercase tracking-widest">2025</span>
+            <div className="flex flex-wrap gap-2.5">
+              <span className="px-3.5 py-1.5 rounded-full border border-white/10 text-[11px] font-mono uppercase tracking-widest">
+                Graphic Design
+              </span>
+              <span className="px-3.5 py-1.5 rounded-full border border-white/10 text-[11px] font-mono uppercase tracking-widest">
+                {project.category === 'branding' ? 'Brand Identity' : 'Social Media'}
+              </span>
+              <span className="px-3.5 py-1.5 rounded-full border border-white/10 text-[11px] font-mono uppercase tracking-widest">
+                {project.year || '2025'}
+              </span>
             </div>
           </div>
+
           <div className="flex flex-col justify-end">
-            <p className="text-xl text-white/60 leading-relaxed mb-8">
+            <p className="text-base sm:text-xl text-white/60 leading-relaxed mb-6">
               {project.description}
             </p>
-            <div className="h-px w-full bg-white/10 mb-8" />
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-mono text-white/40">Role: Lead Designer</span>
-              <a href="#" className="flex items-center gap-2 font-bold hover:text-white/60 transition-colors">
-                Live Site <ArrowUpRight size={16} />
-              </a>
+            <div className="h-px w-full bg-white/10 mb-5" />
+            <div className="flex flex-wrap justify-between items-center gap-4">
+              <span className="text-xs sm:text-sm font-mono text-white/40">
+                Client: {project.company}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-white/50">
+                <Layers size={14} />
+                {gallery.length} {gallery.length === 1 ? 'Asset' : 'Assets'}
+              </span>
             </div>
           </div>
         </div>
 
         {/* Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {project.gallery.map((img, i) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+          {gallery.map((img, i) => (
             <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
+              key={img.src}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ delay: Math.min(i * 0.04, 0.2), duration: 0.35 }}
               className={cn(
-                "relative overflow-hidden bg-ink",
-                i % 3 === 0 ? "md:col-span-2 aspect-video" : "aspect-square"
+                'overflow-hidden bg-ink rounded-lg sm:rounded-none shadow-xl',
+                i % 3 === 0 ? 'sm:col-span-2 aspect-[4/3] sm:aspect-video' : 'aspect-square'
               )}
             >
-              <img
-                src={img}
-                alt={`${project.title} gallery ${i}`}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              <OptimizedImage
+                src={img.src}
+                thumbSrc={img.thumbSrc}
+                alt={`${project.title} gallery ${i + 1}`}
+                priority={i < 2}
+                sizes={i % 3 === 0 ? '(max-width: 640px) 95vw, 1200px' : '(max-width: 640px) 95vw, 600px'}
+                wrapperClassName="w-full h-full"
+                className="hover:scale-[1.03] transition-transform duration-500"
+                onClick={() => setLightboxIndex(i)}
               />
             </motion.div>
           ))}
         </div>
       </div>
+
+      <Lightbox
+        items={lightboxItems}
+        currentIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+        title={project.title}
+      />
     </motion.div>
   );
 };

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Favour Jacobs | Graphic Designer</title>
+    <script>
+      // Redirect SPA subpaths (e.g. /social-media, /branding, /carousels) back to /
+      // while preserving the full path, query string, and hash for React Router.
+      (function () {
+        var l = window.location;
+        try {
+          sessionStorage.setItem(
+            'fj_spa_redirect',
+            l.pathname + l.search + l.hash
+          );
+        } catch (e) {}
+        l.replace(
+          l.protocol +
+            '//' +
+            l.hostname +
+            (l.port ? ':' + l.port : '') +
+            '/?redirect=' +
+            encodeURIComponent(l.pathname + l.search + l.hash)
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

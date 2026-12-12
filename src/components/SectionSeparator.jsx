@@ -1,50 +1,19 @@
 import React from 'react';
 import { motion } from 'motion/react';
 
-export const SectionSeparator = ({ className = "" }) => {
+export const SectionSeparator = ({ className = '' }) => {
   return (
-    <div className={`relative w-full h-[4px] overflow-hidden ${className}`}>
-      {/* Primary Fluid Layer */}
+    <div className={`relative w-full h-[2px] overflow-hidden bg-white/[0.06] ${className}`}>
       <motion.div
-        animate={{
-          x: ['-100%', '100%'],
-        }}
-        transition={{
-          duration: 5,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/70 to-transparent blur-[2px]"
+        animate={{ x: ['-100%', '200%'] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/75 to-transparent will-change-transform"
       />
-      
-      {/* Secondary Fluid Layer (Slower, different glow) */}
       <motion.div
-        animate={{
-          x: ['100%', '-100%'],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute inset-0 w-3/4 h-full bg-gradient-to-r from-transparent via-white/30 to-transparent blur-[4px]"
+        animate={{ x: ['200%', '-100%'] }}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        className="hidden md:block absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent will-change-transform"
       />
-      
-      {/* Tertiary Fast Streak */}
-      <motion.div
-        animate={{
-          x: ['-150%', '150%'],
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-        className="absolute inset-0 w-1/4 h-full bg-gradient-to-r from-transparent via-white/90 to-transparent blur-[1px]"
-      />
-
-      {/* Bottom Glow */}
-      <div className="absolute inset-0 bg-white/5 shadow-[0_0_30px_rgba(255,255,255,0.4)]" />
     </div>
   );
 };
