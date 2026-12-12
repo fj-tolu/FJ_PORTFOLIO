@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react
 import { motion, AnimatePresence } from 'motion/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { BrandingSection } from './components/BrandingSection';
 import { SocialMediaSection } from './components/SocialMediaSection';
 import { Contact } from './components/Contact';
 import { AboutModal } from './components/AboutModal';
@@ -27,6 +28,8 @@ const ProjectDetail = lazy(() =>
 const Home = () => (
   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
     <Hero />
+    <SectionSeparator />
+    <BrandingSection />
     <SectionSeparator />
     <SocialMediaSection />
   </motion.div>

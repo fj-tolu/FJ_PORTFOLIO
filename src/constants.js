@@ -58,6 +58,30 @@ export const PROJECTS = [
     flyers: makeNumberedAssets('car-dealer', 'thumbnail', 2),
   },
   {
+    id: 'nessa-unilorin',
+    title: 'NESSA Unilorin',
+    company: 'National Environmental Sciences Students’ Association',
+    slug: 'nessa',
+    year: '2026',
+    category: 'social',
+    featured: true,
+    description:
+      'Social media campaign designs for the National Environmental Sciences Students’ Association (NESSA), University of Ilorin (2026/2027 Sustainable Impact Administration), covering Fresher’s Week ’26 events, monthly greetings, and community engagement.',
+    thumbnail: makeAsset('nessa', 'thumbnail', 'welcome_december'),
+    flyers: [
+      makeAsset('nessa', 'thumbnail', 'welcome_december'),
+      makeAsset('nessa', 'thumbnail', 'freshers_orientation'),
+      makeAsset('nessa', 'thumbnail', 'whatsapp_community'),
+      makeAsset('nessa', 'thumbnail', 'picnic_vibes_tribes'),
+      makeAsset('nessa', 'thumbnail', 'site_tour'),
+      makeAsset('nessa', 'thumbnail', 'quiz_and_debate'),
+      makeAsset('nessa', 'thumbnail', 'freshers_vs_staylites'),
+      makeAsset('nessa', 'thumbnail', 'keynote_speaker'),
+      makeAsset('nessa', 'thumbnail', 'october_new_month'),
+      makeAsset('nessa', 'thumbnail', 'independence_day'),
+    ],
+  },
+  {
     id: 'itsa-social',
     title: 'ITSA Association',
     company: 'ITSA',
@@ -117,6 +141,11 @@ export const PROJECTS = [
     thumbnail: makeAsset('church', 'thumbnail', '1'),
     flyers: [
       ...makeNumberedAssets('church', 'thumbnail', 8),
+      makeAsset('church', 'thumbnail', 'worship_room_live'),
+      makeAsset('church', 'thumbnail', '10hrs_prayer_charge'),
+      makeAsset('church', 'thumbnail', 'october_independence_day'),
+      makeAsset('church', 'thumbnail', 'iyc_heavens_light'),
+      makeAsset('church', 'thumbnail', 'seek_ye_first_worship_room'),
       makeAsset('church', 'thumbnail', 'Eventbrite_banner'),
       makeAsset('church', 'thumbnail', 'July'),
       makeAsset('church', 'thumbnail', 'KW3y'),
@@ -131,6 +160,39 @@ export const PROJECTS = [
         slides: makeNumberedAssets('church', 'carousel', 10),
       },
     ],
+  },
+  {
+    id: 'nextaflow-branding',
+    title: 'Nextaflow',
+    company: 'Nextaflow · nextaflow.net',
+    slug: 'nextaflow',
+    year: '2026',
+    category: 'branding',
+    featured: true,
+    aspect: 'video',
+    tagline: 'Launch Faster. Automate More. Grow Smarter.',
+    description:
+      'Complete 2026 visual identity system and 25-page brand guidelines for Nextaflow, a business operating system built for service-based organizations.',
+    aboutProject:
+      'Nextaflow provides ready-to-deploy business operating systems combining websites, lead management, automated workflows, scheduling, and AI-powered customer engagement. Built around a dual-curve "N" mark symbolizing leads flowing in and growth flowing out, the identity pairs Flow Lime (#A3E635), System Indigo (#6366F1), Ink (#262A36), and Cloud (#F1F2F8) with Sora and Inter typography, duotone photography direction, and branded stationery and merchandise.',
+    tags: ['Brand Guidelines', 'Logo System', 'Color & Typography', 'Stationery & Merch'],
+    palette: [
+      { name: 'Flow Lime', hex: '#A3E635' },
+      { name: 'System Indigo', hex: '#6366F1' },
+      { name: 'Ink', hex: '#262A36' },
+      { name: 'Cloud', hex: '#F1F2F8' },
+    ],
+    typography: {
+      primary: 'Sora',
+      secondary: 'Inter',
+    },
+    thumbnail: makeAsset('nextaflow', 'thumbnail', '1'),
+    previewAssets: [
+      makeAsset('nextaflow', 'thumbnail', '8'),
+      makeAsset('nextaflow', 'thumbnail', '13'),
+      makeAsset('nextaflow', 'thumbnail', '24'),
+    ],
+    flyers: makeNumberedAssets('nextaflow', 'thumbnail', 25),
   },
   {
     id: 'nexus-labs-identity',
@@ -151,6 +213,8 @@ export const getSocialProjects = () => PROJECTS.filter((p) => p.category === 'so
 export const getFeaturedSocialProjects = () =>
   PROJECTS.filter((p) => p.category === 'social' && p.featured);
 export const getBrandingProjects = () => PROJECTS.filter((p) => p.category === 'branding');
+export const getFeaturedBrandingProjects = () =>
+  PROJECTS.filter((p) => p.category === 'branding' && p.featured);
 export const getCarouselProjects = () =>
   PROJECTS.filter((p) => (p.carousel && p.carousel.length > 0) || (p.carouselSets && p.carouselSets.length > 0));
 

@@ -138,8 +138,38 @@ const ProjectGrid = ({ projects, title, subtitle, description, mode = 'all' }) =
                       {project.company}
                     </p>
                     <p className="max-w-2xl text-sm sm:text-base text-white/60 leading-relaxed">
-                      {project.description}
+                      {project.aboutProject || project.description}
                     </p>
+
+                    {(project.tags || project.palette || project.typography) && (
+                      <div className="flex flex-wrap items-center gap-3 mt-4">
+                        {(project.tags || []).map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-3 py-1 rounded-full border border-white/10 text-[10px] font-mono uppercase tracking-wider text-white/55"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                        {project.palette && (
+                          <div className="flex items-center gap-1.5 pl-1">
+                            {project.palette.map((swatch) => (
+                              <span
+                                key={swatch.hex}
+                                title={`${swatch.name} (${swatch.hex})`}
+                                className="w-4 h-4 rounded-full border border-white/25"
+                                style={{ backgroundColor: swatch.hex }}
+                              />
+                            ))}
+                          </div>
+                        )}
+                        {project.typography && (
+                          <span className="text-[11px] font-mono text-white/45">
+                            {project.typography.primary} + {project.typography.secondary}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   <Link
@@ -151,24 +181,38 @@ const ProjectGrid = ({ projects, title, subtitle, description, mode = 'all' }) =
                   </Link>
                 </div>
 
-                {/* Flyers Grid (shown on Social Media & Branding pages) */}
+                {/* Flyers / Brand Slides Grid (shown on Social Media & Branding pages) */}
                 {mode !== 'carousels' && project.flyers && project.flyers.length > 0 && (
                   <div className="mb-12">
                     <h3 className="text-xs sm:text-sm font-mono text-white/35 uppercase tracking-[0.25em] mb-4 sm:mb-6">
-                      {mode === 'branding' ? 'Brand Identity Visuals' : 'Social Media Flyers'}
+                      {mode === 'branding' ? 'Brand Guidelines & Identity Slides' : 'Social Media Flyers'}
                     </h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 md:gap-8">
+                    <div
+                      className={cn(
+                        'grid gap-3 sm:gap-6 md:gap-8',
+                        project.aspect === 'video'
+                          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                          : 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3'
+                      )}
+                    >
                       {project.flyers.map((img, i) => (
                         <div
                           key={img.src}
-                          className="group relative overflow-hidden bg-ink shadow-xl rounded-md sm:rounded-none aspect-[4/5]"
+                          className={cn(
+                            'group relative overflow-hidden bg-ink shadow-xl rounded-md sm:rounded-none',
+                            project.aspect === 'video' ? 'aspect-video border border-white/10' : 'aspect-[4/5]'
+                          )}
                         >
                           <OptimizedImage
                             src={img.src}
                             thumbSrc={img.thumbSrc}
-                            alt={`${project.title} flyer ${i + 1}`}
+                            alt={`${project.title} slide ${i + 1}`}
                             priority={index === 0 && i < 2}
-                            sizes="(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 400px"
+                            sizes={
+                              project.aspect === 'video'
+                                ? '(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 400px'
+                                : '(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 400px'
+                            }
                             wrapperClassName="w-full h-full"
                             className="group-hover:scale-[1.03] transition-transform duration-500"
                             onClick={() => openLightbox(project.flyers, i, project.title)}

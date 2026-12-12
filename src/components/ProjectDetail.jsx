@@ -87,13 +87,45 @@ export const ProjectDetail = () => {
               <span className="px-3.5 py-1.5 rounded-full border border-white/10 text-[11px] font-mono uppercase tracking-widest">
                 {project.year || '2025'}
               </span>
+              {(project.tags || []).map((tag) => (
+                <span
+                  key={tag}
+                  className="px-3.5 py-1.5 rounded-full border border-white/10 text-[11px] font-mono uppercase tracking-widest text-white/60"
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
           </div>
 
           <div className="flex flex-col justify-end">
             <p className="text-base sm:text-xl text-white/60 leading-relaxed mb-6">
-              {project.description}
+              {project.aboutProject || project.description}
             </p>
+            {(project.palette || project.typography) && (
+              <div className="flex flex-wrap items-center gap-6 mb-6">
+                {project.palette && (
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-mono text-white/40 uppercase tracking-wider">
+                      Palette:
+                    </span>
+                    {project.palette.map((swatch) => (
+                      <span
+                        key={swatch.hex}
+                        title={`${swatch.name} (${swatch.hex})`}
+                        className="w-5 h-5 rounded-full border border-white/25"
+                        style={{ backgroundColor: swatch.hex }}
+                      />
+                    ))}
+                  </div>
+                )}
+                {project.typography && (
+                  <span className="text-xs font-mono text-white/50">
+                    Type: {project.typography.primary} &amp; {project.typography.secondary}
+                  </span>
+                )}
+              </div>
+            )}
             <div className="h-px w-full bg-white/10 mb-5" />
             <div className="flex flex-wrap justify-between items-center gap-4">
               <span className="text-xs sm:text-sm font-mono text-white/40">
@@ -118,7 +150,13 @@ export const ProjectDetail = () => {
               transition={{ delay: Math.min(i * 0.04, 0.2), duration: 0.35 }}
               className={cn(
                 'overflow-hidden bg-ink rounded-lg sm:rounded-none shadow-xl',
-                i % 3 === 0 ? 'sm:col-span-2 aspect-[4/3] sm:aspect-video' : 'aspect-square'
+                project.aspect === 'video'
+                  ? i === 0
+                    ? 'sm:col-span-2 aspect-video border border-white/10'
+                    : 'aspect-video border border-white/10'
+                  : i % 3 === 0
+                  ? 'sm:col-span-2 aspect-[4/3] sm:aspect-video'
+                  : 'aspect-square'
               )}
             >
               <OptimizedImage
