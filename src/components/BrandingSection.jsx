@@ -19,7 +19,7 @@ export const BrandingSection = () => {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.35 }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8 md:mb-12"
         >
           <div>
@@ -42,8 +42,8 @@ export const BrandingSection = () => {
           </Link>
         </motion.div>
 
-        {/* 3 project links per block; 2 designs per link on desktop, 1 single design per link on mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+        {/* Mobile: 2 columns per row (Nextaflow wide on top + 2 side-by-side below, 1 design each) | Desktop: 3 cols × 2 designs each */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-7">
           {featured.map((project, index) => {
             const pair =
               project.id === 'nextaflow-branding'
@@ -55,73 +55,77 @@ export const BrandingSection = () => {
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 22 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: index * 0.08, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -4 }}
-                className="group rounded-2xl border border-white/10 hover:border-white/25 bg-white/[0.02] p-4 sm:p-5 flex flex-col justify-between gap-4 transition-colors duration-300"
+                transition={{ delay: index * 0.04, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -3 }}
+                className={cn(
+                  'group flex flex-col justify-between gap-3',
+                  index === 0 && 'col-span-2 md:col-span-1'
+                )}
               >
-                <div className="space-y-4">
-                  {/* Desktop: 2 clickable designs side-by-side | Mobile: 1 single clickable design */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                    {pair.map((asset, assetIdx) => (
-                      <Link
-                        key={asset.src}
-                        to={`/project/${project.id}`}
-                        aria-label={`Open ${project.title} preview ${assetIdx + 1}`}
-                        className={cn(
-                          'relative overflow-hidden rounded-xl bg-ink border border-white/10 block',
-                          aspectClass,
-                          assetIdx === 1 && 'hidden md:block'
-                        )}
-                      >
-                        <OptimizedImage
-                          src={asset.src}
-                          thumbSrc={asset.thumbSrc}
-                          alt={`${project.title} design ${assetIdx + 1}`}
-                          sizes="(max-width: 768px) 90vw, 210px"
-                          wrapperClassName="w-full h-full"
-                          className="group-hover:scale-[1.04] transition-transform duration-500"
-                        />
-                      </Link>
-                    ))}
-                  </div>
+                {/* Borderless Images: 1 design on mobile, 2 designs on desktop */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  {pair.map((asset, assetIdx) => (
+                    <Link
+                      key={asset.src}
+                      to={`/project/${project.id}`}
+                      aria-label={`Open ${project.title} preview ${assetIdx + 1}`}
+                      className={cn(
+                        'relative overflow-hidden rounded-lg bg-ink block',
+                        aspectClass,
+                        assetIdx === 1 && 'hidden md:block'
+                      )}
+                    >
+                      <OptimizedImage
+                        src={asset.src}
+                        thumbSrc={asset.thumbSrc}
+                        alt={`${project.title} design ${assetIdx + 1}`}
+                        sizes="(max-width: 768px) 46vw, 210px"
+                        wrapperClassName="w-full h-full"
+                        className="group-hover:scale-[1.04] transition-transform duration-300"
+                      />
+                    </Link>
+                  ))}
+                </div>
 
+                {/* Border only around the text + Read More button */}
+                <div className="rounded-xl border border-white/10 group-hover:border-white/25 bg-white/[0.02] p-3 sm:p-4 flex flex-col justify-between gap-3 flex-1 transition-colors duration-200">
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 className="text-lg sm:text-xl font-display font-bold tracking-tight">
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <h3 className="text-sm sm:text-lg font-display font-bold tracking-tight truncate">
                         {project.title}
                       </h3>
-                      <span className="text-[10px] font-mono text-white/40 uppercase">
+                      <span className="text-[10px] font-mono text-white/40 uppercase shrink-0">
                         {project.year}
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-white/55 leading-relaxed line-clamp-2">
+                    <p className="text-[11px] sm:text-xs text-white/55 leading-relaxed line-clamp-2">
                       {project.description}
                     </p>
                   </div>
-                </div>
 
-                <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
-                  <div className="flex items-center gap-1.5">
-                    {(project.palette || []).slice(0, 4).map((swatch) => (
-                      <span
-                        key={swatch.hex}
-                        title={`${swatch.name} (${swatch.hex})`}
-                        className="w-4 h-4 rounded-full border border-white/20"
-                        style={{ backgroundColor: swatch.hex }}
-                      />
-                    ))}
+                  <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-white/10">
+                    <div className="flex items-center gap-1">
+                      {(project.palette || []).slice(0, 4).map((swatch) => (
+                        <span
+                          key={swatch.hex}
+                          title={`${swatch.name} (${swatch.hex})`}
+                          className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border border-white/20"
+                          style={{ backgroundColor: swatch.hex }}
+                        />
+                      ))}
+                    </div>
+
+                    <Link
+                      to={`/project/${project.id}`}
+                      className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-white/80 hover:text-white transition-colors"
+                    >
+                      <span>Read More</span>
+                      <ArrowUpRight size={13} />
+                    </Link>
                   </div>
-
-                  <Link
-                    to={`/project/${project.id}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/80 hover:text-white group-hover:translate-x-0.5 transition-all"
-                  >
-                    <span>Read More</span>
-                    <ArrowUpRight size={14} />
-                  </Link>
                 </div>
               </motion.article>
             );

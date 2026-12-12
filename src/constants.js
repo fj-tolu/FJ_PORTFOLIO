@@ -146,30 +146,6 @@ export const PROJECTS = [
     flyers: makeNumberedAssets('car-dealer', 'thumbnail', 2),
   },
   {
-    id: 'nessa-unilorin',
-    title: 'NESSA Unilorin',
-    company: 'National Environmental Sciences Students’ Association',
-    slug: 'nessa',
-    year: '2026',
-    category: 'social',
-    featured: true,
-    description:
-      'Social media campaign designs for the National Environmental Sciences Students’ Association (NESSA), University of Ilorin (2026/2027 Sustainable Impact Administration), covering Fresher’s Week ’26 events, monthly greetings, and community engagement.',
-    thumbnail: makeAsset('nessa', 'thumbnail', 'welcome_december'),
-    flyers: [
-      makeAsset('nessa', 'thumbnail', 'welcome_december'),
-      makeAsset('nessa', 'thumbnail', 'freshers_orientation'),
-      makeAsset('nessa', 'thumbnail', 'whatsapp_community'),
-      makeAsset('nessa', 'thumbnail', 'picnic_vibes_tribes'),
-      makeAsset('nessa', 'thumbnail', 'site_tour'),
-      makeAsset('nessa', 'thumbnail', 'quiz_and_debate'),
-      makeAsset('nessa', 'thumbnail', 'freshers_vs_staylites'),
-      makeAsset('nessa', 'thumbnail', 'keynote_speaker'),
-      makeAsset('nessa', 'thumbnail', 'october_new_month'),
-      makeAsset('nessa', 'thumbnail', 'independence_day'),
-    ],
-  },
-  {
     id: 'itsa-social',
     title: 'ITSA Association',
     company: 'ITSA',
@@ -247,6 +223,30 @@ export const PROJECTS = [
         title: 'Outreach Carousel Series',
         slides: makeNumberedAssets('church', 'carousel', 10),
       },
+    ],
+  },
+  {
+    id: 'nessa-unilorin',
+    title: 'NESSA Unilorin',
+    company: 'National Environmental Sciences Students’ Association',
+    slug: 'nessa',
+    year: '2026',
+    category: 'social',
+    featured: true,
+    description:
+      'Social media campaign designs for the National Environmental Sciences Students’ Association (NESSA), University of Ilorin (2026/2027 Sustainable Impact Administration), covering Fresher’s Week ’26 events, monthly greetings, and community engagement.',
+    thumbnail: makeAsset('nessa', 'thumbnail', 'whatsapp_community'),
+    flyers: [
+      makeAsset('nessa', 'thumbnail', 'whatsapp_community'),
+      makeAsset('nessa', 'thumbnail', 'picnic_vibes_tribes'),
+      makeAsset('nessa', 'thumbnail', 'october_new_month'),
+      makeAsset('nessa', 'thumbnail', 'independence_day'),
+      makeAsset('nessa', 'thumbnail', 'site_tour'),
+      makeAsset('nessa', 'thumbnail', 'quiz_and_debate'),
+      makeAsset('nessa', 'thumbnail', 'freshers_vs_staylites'),
+      makeAsset('nessa', 'thumbnail', 'keynote_speaker'),
+      makeAsset('nessa', 'thumbnail', 'welcome_december'),
+      makeAsset('nessa', 'thumbnail', 'freshers_orientation'),
     ],
   },
   {
@@ -421,7 +421,7 @@ export const PROJECTS = [
 export const getProjectById = (id) => PROJECTS.find((p) => p.id === id);
 export const getSocialProjects = () => PROJECTS.filter((p) => p.category === 'social');
 export const getFeaturedSocialProjects = () =>
-  ['agrogrid-branding', 'nessa-unilorin', 'church-designs', 'sales-flyers']
+  ['agrogrid-branding', 'church-designs', 'sales-flyers', 'nessa-unilorin']
     .map((id) => getProjectById(id))
     .filter(Boolean);
 export const getBrandingProjects = () => PROJECTS.filter((p) => p.category === 'branding');

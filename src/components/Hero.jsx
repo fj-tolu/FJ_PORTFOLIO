@@ -5,7 +5,7 @@ import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { HERO_DESIGN_THUMBS } from '@/src/constants';
 
 const LINE_TRANSITION = {
-  duration: 0.65,
+  duration: 0.45,
   ease: [0.22, 1, 0.36, 1],
 };
 
@@ -44,7 +44,7 @@ const HeroDesignGrid = () => {
         }
         return next;
       });
-    }, 950);
+    }, 550);
 
     return () => clearInterval(timer);
   }, [shouldReduceMotion]);
@@ -69,7 +69,7 @@ const HeroDesignGrid = () => {
                   : { x: isMiddleRow ? [0, 16, 0] : [0, -16, 0] }
               }
               transition={{
-                duration: 18 + rowIdx * 3,
+                duration: 12 + rowIdx * 2,
                 repeat: Infinity,
                 ease: 'easeInOut',
               }}
@@ -99,7 +99,7 @@ const HeroDesignGrid = () => {
                           initial={shouldReduceMotion ? { opacity: 0.28 } : { opacity: 0, scale: 0.92 }}
                           animate={{ opacity: 0.28, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.96 }}
-                          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                           className="w-full h-full object-cover blur-[2.5px] sm:blur-[3.5px] saturate-125 will-change-transform"
                         />
                       )}
@@ -135,7 +135,7 @@ export const Hero = () => {
     <section className="relative min-h-[calc(100svh-1rem)] flex flex-col items-center justify-center px-4 sm:px-6 pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-x-clip">
       <HeroDesignGrid />
 
-      <div className="max-w-5xl mx-auto w-full flex flex-col items-center text-center z-10">
+      <div className="max-w-6xl mx-auto w-full flex flex-col items-center text-center z-10">
         {/* Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -150,83 +150,67 @@ export const Hero = () => {
           <span className="h-px w-6 sm:w-10 bg-white/25" />
         </motion.div>
 
-        {/* Kinetic Masked Headline (Exact words preserved, centered) */}
-        <h1 className="flex flex-col items-center gap-1 sm:gap-1.5 font-display font-extrabold tracking-tighter leading-[0.88] mb-8 sm:mb-10 text-[clamp(2.55rem,12.2vw,4.75rem)] sm:text-7xl md:text-8xl lg:text-[7.25rem] xl:text-[8.5rem] uppercase">
-          <span className="overflow-hidden py-0.5">
+        {/* Two-Line Kinetic Masked Headline (Mobile + Desktop) */}
+        <h1 className="flex flex-col items-center gap-2 sm:gap-3 font-display font-extrabold tracking-tighter leading-[0.95] mb-8 sm:mb-10 text-[clamp(1.42rem,6.7vw,3.2rem)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.25rem] uppercase">
+          <span className="overflow-hidden py-0.5 max-w-full">
             <motion.span
               variants={lineVariants}
               initial="hidden"
               animate="visible"
-              custom={0.05}
-              className="inline-flex items-center justify-center"
+              custom={0.06}
+              className="inline-flex items-center justify-center gap-2 sm:gap-3.5 md:gap-4 whitespace-nowrap"
             >
-              <span className="text-white">DESIGNIN</span>
-              <span className="bg-white text-obsidian px-1.5 sm:px-3 md:px-4 py-0.5 ml-1 md:ml-2">
-                G
+              <span className="inline-flex items-center">
+                <span className="text-white">DESIGNIN</span>
+                <span className="bg-white text-obsidian px-1 sm:px-2 md:px-3 py-0.5 ml-0.5 sm:ml-1">
+                  G
+                </span>
+              </span>
+              <span className="relative inline-block bg-white text-obsidian px-2 sm:px-3.5 md:px-5 py-0.5 overflow-hidden shadow-[0_12px_40px_rgba(255,255,255,0.12)]">
+                <span>BRANDS</span>
+                {!shouldReduceMotion && (
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ x: ['-120%', '220%'] }}
+                    transition={{
+                      duration: 3.2,
+                      repeat: Infinity,
+                      repeatDelay: 2.2,
+                      ease: 'easeInOut',
+                    }}
+                    className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-obsidian/15 to-transparent -skew-x-12"
+                  />
+                )}
               </span>
             </motion.span>
           </span>
 
-          <span className="overflow-hidden py-0.5">
+          <span className="overflow-hidden py-0.5 max-w-full">
             <motion.span
               variants={lineVariants}
               initial="hidden"
               animate="visible"
-              custom={0.14}
-              className="relative inline-block bg-white text-obsidian px-3 sm:px-5 md:px-6 py-0.5 sm:py-1 overflow-hidden shadow-[0_12px_40px_rgba(255,255,255,0.12)]"
+              custom={0.18}
+              className="inline-flex items-center justify-center gap-2 sm:gap-3.5 md:gap-4 whitespace-nowrap"
             >
-              <span>BRANDS</span>
-              {!shouldReduceMotion && (
-                <motion.span
-                  aria-hidden="true"
-                  animate={{ x: ['-120%', '220%'] }}
-                  transition={{
-                    duration: 3.2,
-                    repeat: Infinity,
-                    repeatDelay: 2.2,
-                    ease: 'easeInOut',
-                  }}
-                  className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-obsidian/15 to-transparent -skew-x-12"
-                />
-              )}
-            </motion.span>
-          </span>
-
-          <span className="overflow-hidden py-0.5">
-            <motion.span
-              variants={lineVariants}
-              initial="hidden"
-              animate="visible"
-              custom={0.23}
-              className="inline-block text-white"
-            >
-              PEOPLE
-            </motion.span>
-          </span>
-
-          <span className="overflow-hidden py-0.5">
-            <motion.span
-              variants={lineVariants}
-              initial="hidden"
-              animate="visible"
-              custom={0.32}
-              className="relative inline-block bg-white text-obsidian px-3 sm:px-5 md:px-6 py-0.5 sm:py-1 overflow-hidden shadow-[0_12px_40px_rgba(255,255,255,0.12)]"
-            >
-              <span>REMEMBER!</span>
-              {!shouldReduceMotion && (
-                <motion.span
-                  aria-hidden="true"
-                  animate={{ x: ['-120%', '220%'] }}
-                  transition={{
-                    duration: 3.2,
-                    delay: 1.3,
-                    repeat: Infinity,
-                    repeatDelay: 2.2,
-                    ease: 'easeInOut',
-                  }}
-                  className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-obsidian/15 to-transparent -skew-x-12"
-                />
-              )}
+              <span className="text-white">PEOPLE</span>
+              <span className="relative inline-block bg-white text-obsidian px-2 sm:px-3.5 md:px-5 py-0.5 overflow-hidden shadow-[0_12px_40px_rgba(255,255,255,0.12)]">
+                <span>REMEMBER!</span>
+                {!shouldReduceMotion && (
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ x: ['-120%', '220%'] }}
+                    transition={{
+                      duration: 3.2,
+                      delay: 1.3,
+                      repeat: Infinity,
+                      repeatDelay: 2.2,
+                      ease: 'easeInOut',
+                    }}
+                    className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-obsidian/15 to-transparent -skew-x-12"
+                  />
+                )}
+              </span>
             </motion.span>
           </span>
         </h1>

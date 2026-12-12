@@ -17,7 +17,7 @@ export const SocialMediaSection = () => {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.35 }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8 md:mb-12"
         >
           <div>
@@ -40,29 +40,26 @@ export const SocialMediaSection = () => {
           </Link>
         </motion.div>
 
-        {/* Desktop: 4 links × 2 clickable designs | Mobile: 3 links × 1 single clickable design */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        {/* Mobile: 2 columns per row (4 links, 1 design per link) | Desktop: 2 blocks per row × 2 clickable designs each, zero borders */}
+        <div className="grid grid-cols-2 gap-x-3.5 gap-y-8 md:gap-x-10 md:gap-y-14">
           {socialProjects.map((project, index) => {
             const previewFlyers = (project.flyers || []).slice(0, 2);
 
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 22 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{
-                  delay: Math.min(index * 0.07, 0.24),
-                  duration: 0.45,
+                  delay: Math.min(index * 0.04, 0.12),
+                  duration: 0.28,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                whileHover={{ y: -4 }}
-                className={cn(
-                  'rounded-2xl border border-white/10 hover:border-white/25 bg-white/[0.02] p-4 sm:p-5 flex-col transition-colors duration-300',
-                  index >= 3 ? 'hidden md:flex' : 'flex'
-                )}
+                whileHover={{ y: -3 }}
+                className="flex flex-col"
               >
-                {/* Desktop: 2 designs side-by-side | Mobile: 1 single design */}
+                {/* Mobile: 1 design per link | Desktop: 2 designs side-by-side (borderless) */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {previewFlyers.map((flyer, flyerIdx) => (
                     <Link
@@ -70,7 +67,7 @@ export const SocialMediaSection = () => {
                       to={`/social-media#${project.id}`}
                       aria-label={`View ${project.title} design ${flyerIdx + 1}`}
                       className={cn(
-                        'group relative aspect-[4/5] overflow-hidden bg-ink rounded-xl border border-white/10 block',
+                        'group relative aspect-[4/5] overflow-hidden bg-ink rounded-lg md:rounded-md block',
                         flyerIdx === 1 && 'hidden md:block'
                       )}
                     >
@@ -78,16 +75,16 @@ export const SocialMediaSection = () => {
                         src={flyer.src}
                         thumbSrc={flyer.thumbSrc}
                         alt={`${project.title} design ${flyerIdx + 1}`}
-                        sizes="(max-width: 768px) 92vw, 290px"
+                        sizes="(max-width: 768px) 46vw, 290px"
                         wrapperClassName="w-full h-full"
-                        className="can-hover:lg:grayscale can-hover:lg:group-hover:grayscale-0 can-hover:lg:group-hover:scale-105 transition-all duration-700 ease-in-out"
+                        className="can-hover:lg:grayscale can-hover:lg:group-hover:grayscale-0 can-hover:lg:group-hover:scale-105 transition-all duration-300 ease-in-out"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent can-hover:lg:opacity-0 can-hover:lg:group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
-                        <span className="text-white font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase">
-                          View Designs
+                      <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent can-hover:lg:opacity-0 can-hover:lg:group-hover:opacity-100 transition-opacity duration-200 flex items-end justify-between p-2.5 sm:p-3.5">
+                        <span className="text-white font-mono text-[9px] sm:text-xs tracking-[0.2em] uppercase">
+                          View
                         </span>
                         <ArrowRight
-                          size={13}
+                          size={12}
                           className="text-white group-hover:translate-x-0.5 transition-transform"
                         />
                       </div>
@@ -97,19 +94,19 @@ export const SocialMediaSection = () => {
 
                 <Link
                   to={`/social-media#${project.id}`}
-                  className="group mt-4 flex items-baseline justify-between gap-4 pt-1"
+                  className="group mt-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4"
                 >
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-display font-bold mb-0.5 group-hover:text-white transition-colors">
+                  <div className="min-w-0">
+                    <h3 className="text-sm sm:text-lg md:text-xl font-display font-bold truncate group-hover:text-white transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-xs text-white/40 font-mono uppercase tracking-wider">
+                    <p className="text-[10px] sm:text-xs text-white/40 font-mono uppercase tracking-wider truncate">
                       {project.company}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-white/55 group-hover:text-white transition-colors shrink-0">
+                  <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-mono text-white/50 group-hover:text-white transition-colors shrink-0">
                     <span>{project.flyers.length} designs</span>
-                    <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight size={11} className="group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </Link>
               </motion.article>
