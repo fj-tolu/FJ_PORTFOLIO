@@ -11,15 +11,9 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    overflow-x: hidden;
-  }
-
   body {
     @apply bg-obsidian text-white font-sans antialiased selection:bg-white selection:text-obsidian;
-    overflow-x: hidden;
-    overscroll-behavior-y: none;
+    overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
   }
 }

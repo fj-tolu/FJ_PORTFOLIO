@@ -153,3 +153,7 @@ export const getFeaturedSocialProjects = () =>
 export const getBrandingProjects = () => PROJECTS.filter((p) => p.category === 'branding');
 export const getCarouselProjects = () =>
   PROJECTS.filter((p) => (p.carousel && p.carousel.length > 0) || (p.carouselSets && p.carouselSets.length > 0));
+
+export const HERO_DESIGN_THUMBS = PROJECTS.flatMap((project) =>
+  (project.flyers || []).slice(0, 4).map((asset) => asset.thumbSrc)
+);
