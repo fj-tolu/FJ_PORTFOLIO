@@ -192,6 +192,10 @@ const ProjectGrid = ({ projects, title, subtitle, description, mode = 'all' }) =
                         'grid gap-3 sm:gap-6 md:gap-8',
                         project.aspect === 'video'
                           ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                          : project.aspect === 'sheet'
+                          ? project.flyers.length === 1
+                            ? 'grid-cols-1'
+                            : 'grid-cols-1 md:grid-cols-2'
                           : 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3'
                       )}
                     >
@@ -200,17 +204,23 @@ const ProjectGrid = ({ projects, title, subtitle, description, mode = 'all' }) =
                           key={img.src}
                           className={cn(
                             'group relative overflow-hidden bg-ink shadow-xl rounded-md sm:rounded-none',
-                            project.aspect === 'video' ? 'aspect-video border border-white/10' : 'aspect-[4/5]'
+                            project.aspect === 'video'
+                              ? 'aspect-video border border-white/10'
+                              : project.aspect === 'sheet'
+                              ? 'aspect-[3/2] border border-white/10'
+                              : 'aspect-[4/5]'
                           )}
                         >
                           <OptimizedImage
                             src={img.src}
                             thumbSrc={img.thumbSrc}
-                            alt={`${project.title} slide ${i + 1}`}
+                            alt={`${project.title} visual ${i + 1}`}
                             priority={index === 0 && i < 2}
                             sizes={
                               project.aspect === 'video'
                                 ? '(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 400px'
+                                : project.aspect === 'sheet'
+                                ? '(max-width: 768px) 94vw, 640px'
                                 : '(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 400px'
                             }
                             wrapperClassName="w-full h-full"

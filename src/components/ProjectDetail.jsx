@@ -154,6 +154,8 @@ export const ProjectDetail = () => {
                   ? i === 0
                     ? 'sm:col-span-2 aspect-video border border-white/10'
                     : 'aspect-video border border-white/10'
+                  : project.aspect === 'sheet'
+                  ? 'sm:col-span-2 aspect-[3/2] border border-white/10'
                   : i % 3 === 0
                   ? 'sm:col-span-2 aspect-[4/3] sm:aspect-video'
                   : 'aspect-square'
