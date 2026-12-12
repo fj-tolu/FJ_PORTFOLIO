@@ -46,16 +46,16 @@ export const SocialMediaSection = () => {
               }}
             >
               <Link to={`/social-media#${project.id}`} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden bg-ink shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-all duration-500 md:group-hover:shadow-[0_24px_50px_rgba(255,255,255,0.08)] md:group-hover:-translate-y-1.5 rounded-lg sm:rounded-none">
+                <div className="relative aspect-[4/5] overflow-hidden bg-ink shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-all duration-500 can-hover:lg:group-hover:shadow-[0_24px_50px_rgba(255,255,255,0.08)] can-hover:lg:group-hover:-translate-y-1.5 rounded-lg sm:rounded-none">
                   <OptimizedImage
                     src={project.thumbnail.src}
                     thumbSrc={project.thumbnail.thumbSrc}
                     alt={project.title}
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px"
                     wrapperClassName="w-full h-full"
-                    className="md:grayscale md:group-hover:grayscale-0 transition-all duration-700 ease-in-out md:group-hover:scale-105"
+                    className="can-hover:lg:grayscale can-hover:lg:group-hover:grayscale-0 can-hover:lg:group-hover:scale-105 transition-all duration-700 ease-in-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5 sm:p-7">
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent can-hover:lg:opacity-0 can-hover:lg:group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5 sm:p-7">
                     <div className="flex items-center gap-2.5">
                       <span className="text-white font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase">
                         View Designs
