@@ -32,43 +32,58 @@ export const SocialMediaSection = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 md:gap-x-8 gap-y-10 md:gap-y-14">
-          {socialProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{
-                delay: Math.min(index * 0.05, 0.25),
-                duration: 0.45,
-                ease: [0.215, 0.61, 0.355, 1],
-              }}
-            >
-              <Link to={`/social-media#${project.id}`} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden bg-ink shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-all duration-500 can-hover:lg:group-hover:shadow-[0_24px_50px_rgba(255,255,255,0.08)] can-hover:lg:group-hover:-translate-y-1.5 rounded-lg sm:rounded-none">
-                  <OptimizedImage
-                    src={project.thumbnail.src}
-                    thumbSrc={project.thumbnail.thumbSrc}
-                    alt={project.title}
-                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px"
-                    wrapperClassName="w-full h-full"
-                    className="can-hover:lg:grayscale can-hover:lg:group-hover:grayscale-0 can-hover:lg:group-hover:scale-105 transition-all duration-700 ease-in-out"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent can-hover:lg:opacity-0 can-hover:lg:group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5 sm:p-7">
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-white font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase">
-                        View Designs
-                      </span>
-                      <ArrowRight
-                        size={14}
-                        className="text-white group-hover:translate-x-1 transition-transform"
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 md:gap-x-10 gap-y-12 md:gap-y-16">
+          {socialProjects.map((project, index) => {
+            const previewFlyers = (project.flyers || []).slice(0, 2);
+
+            return (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{
+                  delay: Math.min(index * 0.05, 0.2),
+                  duration: 0.45,
+                  ease: [0.215, 0.61, 0.355, 1],
+                }}
+                className="flex flex-col"
+              >
+                {/* Two clickable designs per project block */}
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+                  {previewFlyers.map((flyer, flyerIdx) => (
+                    <Link
+                      key={flyer.src}
+                      to={`/social-media#${project.id}`}
+                      aria-label={`View ${project.title} design ${flyerIdx + 1}`}
+                      className="group relative aspect-[4/5] overflow-hidden bg-ink shadow-[0_14px_36px_rgba(0,0,0,0.45)] transition-all duration-500 can-hover:lg:hover:shadow-[0_24px_50px_rgba(255,255,255,0.08)] can-hover:lg:hover:-translate-y-1.5 rounded-lg sm:rounded-md block"
+                    >
+                      <OptimizedImage
+                        src={flyer.src}
+                        thumbSrc={flyer.thumbSrc}
+                        alt={`${project.title} design ${flyerIdx + 1}`}
+                        sizes="(max-width: 640px) 46vw, (max-width: 1024px) 44vw, 290px"
+                        wrapperClassName="w-full h-full"
+                        className="can-hover:lg:grayscale can-hover:lg:group-hover:grayscale-0 can-hover:lg:group-hover:scale-105 transition-all duration-700 ease-in-out"
                       />
-                    </div>
-                  </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent can-hover:lg:opacity-0 can-hover:lg:group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3 sm:p-4">
+                        <span className="text-white font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase">
+                          View
+                        </span>
+                        <ArrowRight
+                          size={13}
+                          className="text-white group-hover:translate-x-0.5 transition-transform"
+                        />
+                      </div>
+                    </Link>
+                  ))}
                 </div>
 
-                <div className="mt-4 sm:mt-5 flex items-baseline justify-between gap-4">
+                {/* Project Info & Link */}
+                <Link
+                  to={`/social-media#${project.id}`}
+                  className="group mt-4 flex items-baseline justify-between gap-4"
+                >
                   <div>
                     <h3 className="text-lg sm:text-xl font-display font-bold mb-0.5 group-hover:text-white transition-colors">
                       {project.title}
@@ -77,13 +92,16 @@ export const SocialMediaSection = () => {
                       {project.company}
                     </p>
                   </div>
-                  <span className="text-[11px] font-mono text-white/30 shrink-0">
-                    {project.flyers.length} {project.flyers.length === 1 ? 'design' : 'designs'}
+                  <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono text-white/45 group-hover:text-white transition-colors shrink-0">
+                    <span>
+                      {project.flyers.length} {project.flyers.length === 1 ? 'design' : 'designs'}
+                    </span>
+                    <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
                   </span>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
+                </Link>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

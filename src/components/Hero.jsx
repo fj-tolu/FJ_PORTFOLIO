@@ -101,7 +101,7 @@ export const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-[calc(100svh-1rem)] flex flex-col items-center justify-center px-4 sm:px-6 pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden">
+    <section className="relative min-h-[calc(100svh-1rem)] flex flex-col items-center justify-center px-4 sm:px-6 pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-x-clip">
       {/* Matte Grid of Random Popping Design Silhouettes at 20% Opacity */}
       <HeroDesignGrid />
 
