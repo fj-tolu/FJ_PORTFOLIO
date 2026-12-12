@@ -4,6 +4,94 @@ export const CV_URL =
 export const ABOUT_IMAGE = '/assets/image/Fj.webp';
 
 export const CONTACT_EMAIL = 'thefavourjacobs@gmail.com';
+export const CV_EMAIL = 'jacobstoluwanimi@gmail.com';
+export const WHATSAPP_URL = 'https://wa.me/+2349121606821';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/the-favourjacobs';
+export const INSTAGRAM_URL = 'https://www.instagram.com/thefavourjacobs';
+
+export const ABOUT_PROFILE = {
+  fullName: 'Jacobs Favour Olamilekan',
+  displayName: 'Favour Jacobs',
+  headline: "HELLO, I'M FAVOUR.",
+  role: 'Graphic Designer',
+  location: 'Ilorin, Nigeria',
+  availability: 'Open to remote projects',
+  summary:
+    'Graphic designer dedicated to building clean, bold visual identities, social media content, and flyers that make brands look trustworthy and easy to remember. Using Photoshop as my primary tool, I blend sleek corporate aesthetics, monocolor palettes, dark themes, and subtle glass morphism into straightforward visuals without unnecessary clutter.',
+  stats: [
+    { value: '2022–Now', label: 'Experience' },
+    { value: '70+', label: 'Visuals Designed' },
+    { value: '+40%', label: 'Client Retention' },
+  ],
+  services: [
+    {
+      num: '01',
+      title: 'Social media design',
+      detail: 'Posts, flyers, announcements and promos for every platform.',
+    },
+    {
+      num: '02',
+      title: 'Carousel design',
+      detail: 'Swipeable multi-slide content, including seamless slides that flow into each other.',
+    },
+    {
+      num: '03',
+      title: 'Event & programme flyers',
+      detail: 'Conferences, services, campaigns and school-calendar moments.',
+    },
+    {
+      num: '04',
+      title: 'Brand-consistent content sets',
+      detail: 'Templates and series so every post looks like it belongs to the same brand.',
+    },
+    {
+      num: '05',
+      title: 'Sales & promo graphics',
+      detail: 'Price lists, packages and offers organised so they are easy to scan.',
+    },
+  ],
+  experience: [
+    {
+      role: 'Freelancer (Contract-Based)',
+      period: '2022 — Present',
+      highlights: [
+        'Designed over 70 visuals for various clients, focused on visual clarity and usability.',
+        'Boosted client retention by 40% through consistent, on-time delivery.',
+        'Streamlined daily workflows and step-by-step handoff processes to reduce revision cycles.',
+      ],
+    },
+    {
+      role: 'Design Associate (Internship) — Agrogrid',
+      period: 'April 2025 — October 2025',
+      highlights: [
+        "Maintained design consistency across digital channels to strengthen Agrogrid's visual identity.",
+        'Created promotional flyers, social media visuals, carousels, and motion graphics that increased impressions, sales, and conversions.',
+      ],
+    },
+  ],
+  designSkills: [
+    'Adobe Photoshop',
+    'Adobe Illustrator',
+    'Typography',
+    'Color Theory',
+    'Brand Identity',
+    'Responsive Design Principles',
+  ],
+  additionalSkills: [
+    'UX Research',
+    'Project Management',
+    'Team Collaboration',
+    'Front-end Development',
+    'JavaScript (React.js)',
+  ],
+  education: {
+    degree: 'BSc. Information Technology',
+    institution: 'University of Ilorin, Nigeria',
+    expected: 'Expected Graduation: 2027',
+  },
+  languages: ['English', 'Yoruba'],
+  interests: ['Photography', 'UI/UX Research', 'Chess', 'Music'],
+};
 
 /**
  * Helper to reference compressed WebP assets and their responsive 640w/540w thumbnail variants.
@@ -333,10 +421,14 @@ export const PROJECTS = [
 export const getProjectById = (id) => PROJECTS.find((p) => p.id === id);
 export const getSocialProjects = () => PROJECTS.filter((p) => p.category === 'social');
 export const getFeaturedSocialProjects = () =>
-  PROJECTS.filter((p) => p.category === 'social' && p.featured);
+  ['agrogrid-branding', 'nessa-unilorin', 'church-designs', 'sales-flyers']
+    .map((id) => getProjectById(id))
+    .filter(Boolean);
 export const getBrandingProjects = () => PROJECTS.filter((p) => p.category === 'branding');
 export const getFeaturedBrandingProjects = () =>
-  PROJECTS.filter((p) => p.category === 'branding' && p.featured);
+  ['nextaflow-branding', 'zyn-direction-branding', 'northbridge-capitals']
+    .map((id) => getProjectById(id))
+    .filter(Boolean);
 export const getCarouselProjects = () =>
   PROJECTS.filter((p) => (p.carousel && p.carousel.length > 0) || (p.carouselSets && p.carouselSets.length > 0));
 

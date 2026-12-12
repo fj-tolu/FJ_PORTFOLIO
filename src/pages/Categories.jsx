@@ -5,6 +5,7 @@ import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import { SectionSeparator } from '../components/SectionSeparator';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { Lightbox } from '../components/Lightbox';
+import { SeoHead } from '../components/SeoHead';
 import {
   getSocialProjects,
   getBrandingProjects,
@@ -297,31 +298,52 @@ const ProjectGrid = ({ projects, title, subtitle, description, mode = 'all' }) =
 };
 
 export const SocialMedia = () => (
-  <ProjectGrid
-    projects={getSocialProjects()}
-    title="SOCIAL MEDIA"
-    subtitle="Content Strategy"
-    description="A curated selection of social media campaigns and promotional flyers built for visual clarity and brand engagement."
-    mode="all"
-  />
+  <>
+    <SeoHead
+      title="Social Media Campaigns"
+      description="Explore Favour Jacobs' social media campaign flyers and digital designs for Agrogrid, NESSA Unilorin, Church Outreach, Brand Sales, School, and ITSA."
+      path="/social-media"
+    />
+    <ProjectGrid
+      projects={getSocialProjects()}
+      title="SOCIAL MEDIA"
+      subtitle="Content Strategy"
+      description="A curated selection of social media campaigns and promotional flyers built for visual clarity and brand engagement."
+      mode="all"
+    />
+  </>
 );
 
 export const Branding = () => (
-  <ProjectGrid
-    projects={getBrandingProjects()}
-    title="BRAND IDENTITY"
-    subtitle="Visual Systems"
-    description="Clean visual identity systems, dark-mode aesthetics, and brand explorations designed for lasting recognition."
-    mode="branding"
-  />
+  <>
+    <SeoHead
+      title="Brand Identity"
+      description="Brand guidelines, logo systems, color palettes, typography, and packaging by Favour Jacobs — including Nextaflow, Mediqueue, Zyn Direction, Northbridge Capitals, and Build e."
+      path="/branding"
+    />
+    <ProjectGrid
+      projects={getBrandingProjects()}
+      title="BRAND IDENTITY"
+      subtitle="Visual Systems"
+      description="Clean visual identity systems, dark-mode aesthetics, and brand explorations designed for lasting recognition."
+      mode="branding"
+    />
+  </>
 );
 
 export const CarouselsPage = () => (
-  <ProjectGrid
-    projects={getCarouselProjects()}
-    title="CAROUSELS COLLECTION"
-    subtitle="Multi-slide Content"
-    description="Sequential multi-slide storytelling designed for seamless swiping and educational social media engagement."
-    mode="carousels"
-  />
+  <>
+    <SeoHead
+      title="Carousels Collection"
+      description="Swipeable multi-slide Instagram and social media carousel campaigns designed by Favour Jacobs."
+      path="/carousels"
+    />
+    <ProjectGrid
+      projects={getCarouselProjects()}
+      title="CAROUSELS COLLECTION"
+      subtitle="Multi-slide Content"
+      description="Sequential multi-slide storytelling designed for seamless swiping and educational social media engagement."
+      mode="carousels"
+    />
+  </>
 );

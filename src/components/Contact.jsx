@@ -1,9 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Mail, Instagram, Github, ArrowUpRight, Youtube, MessageCircle } from 'lucide-react';
-import { CONTACT_EMAIL } from '@/src/constants';
+import { Mail, Instagram, Github, ArrowUpRight, Youtube, MessageCircle, Linkedin } from 'lucide-react';
+import { CONTACT_EMAIL, INSTAGRAM_URL, LINKEDIN_URL, WHATSAPP_URL } from '@/src/constants';
 
-const XIcon = ({ size = 22 }) => (
+const XIcon = ({ size = 20 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
   </svg>
@@ -11,14 +11,15 @@ const XIcon = ({ size = 22 }) => (
 
 const SOCIAL_LINKS = [
   { icon: Mail, label: 'Email', href: `mailto:${CONTACT_EMAIL}` },
+  { icon: Linkedin, label: 'LinkedIn', href: LINKEDIN_URL },
+  { icon: Instagram, label: 'Instagram', href: INSTAGRAM_URL },
   { icon: XIcon, label: 'X (Twitter)', href: 'https://x.com/favour30312' },
-  { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/thefavouredone_30/' },
+  { icon: MessageCircle, label: 'WhatsApp', href: WHATSAPP_URL },
   {
     icon: Youtube,
     label: 'YouTube',
     href: 'https://www.youtube.com/channel/UChNMvtp9uyGMIWPRIODC_MA/',
   },
-  { icon: MessageCircle, label: 'WhatsApp', href: 'https://wa.me/+2349121606821' },
   { icon: Github, label: 'GitHub', href: 'https://github.com/fj-tolu' },
 ];
 
@@ -34,11 +35,11 @@ export const Contact = () => {
             transition={{ duration: 0.45 }}
           >
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-display font-bold tracking-tighter mb-6 md:mb-8">
-              LET&apos;S START <br /> A <span className="text-white/20">PROJECT.</span>
+              LET&apos;S WORK <br /> <span className="text-white/20">TOGETHER.</span>
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-white/45 max-w-md mb-8 md:mb-12 leading-relaxed">
-              Currently accepting new commissions and collaborations for 2026.
-              Let&apos;s build something exceptional together.
+              Need a brand identity system, steady social media content, or a flyer that gets noticed?
+              Currently open to remote projects and commissions.
             </p>
 
             <a
@@ -60,7 +61,7 @@ export const Contact = () => {
             transition={{ duration: 0.45, delay: 0.05 }}
             className="flex flex-col lg:items-end gap-8 md:gap-12"
           >
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4 md:gap-5 w-fit">
+            <div className="flex flex-wrap gap-3 sm:gap-4">
               {SOCIAL_LINKS.map((social) => (
                 <motion.a
                   key={social.label}
@@ -78,7 +79,7 @@ export const Contact = () => {
             </div>
 
             <div className="text-xs sm:text-sm font-mono text-white/25 uppercase tracking-[0.18em] text-left lg:text-right">
-              © 2026 Favour Jacobs Design Studio <br />
+              © 2026 Favour Jacobs Design Studio · Ilorin, Nigeria <br />
               All Rights Reserved
             </div>
           </motion.div>

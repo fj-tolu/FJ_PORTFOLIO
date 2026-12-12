@@ -6,6 +6,7 @@ import { cn } from '@/src/lib/utils';
 import { getProjectById } from '@/src/constants';
 import { OptimizedImage } from './OptimizedImage';
 import { Lightbox } from './Lightbox';
+import { SeoHead } from './SeoHead';
 
 export const ProjectDetail = () => {
   const { id } = useParams();
@@ -62,6 +63,12 @@ export const ProjectDetail = () => {
       exit={{ opacity: 0 }}
       className="min-h-screen bg-transparent pt-24 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-6"
     >
+      <SeoHead
+        title={`${project.title} — ${project.category === 'branding' ? 'Brand Identity' : 'Campaign'}`}
+        description={project.aboutProject || project.description}
+        path={`/project/${project.id}`}
+        image={project.thumbnail.src}
+      />
       <div className="max-w-7xl mx-auto">
         <button
           type="button"
